@@ -2,6 +2,7 @@
 title: "Helios e Selene: o streaming que tirei da garagem (e que foi parar no canal do Viktor)"
 description: "O Apollo e o Artemis pararam em 2025. Fiz um fork, coloquei o PyroWave, medi tudo num tablet de entrada e mandei um e-mail para o ViktorKav. Esta é a história completa, até hoje."
 pubDate: 2026-12-05
+order: 3
 tags: ["helios", "selene", "pyrowave", "moonlight-common-c", "streaming", "open-source"]
 draft: false
 ---

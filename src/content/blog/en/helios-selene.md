@@ -2,6 +2,7 @@
 title: "Helios and Selene: the streaming project that left my garage (and ended up on Viktor's channel)"
 description: "Apollo and Artemis stopped in 2025. I forked them, added PyroWave, measured everything on a budget tablet and emailed ViktorKav. This is the whole story, up to today."
 pubDate: 2026-12-05
+order: 3
 tags: ["helios", "selene", "pyrowave", "moonlight-common-c", "streaming", "open-source"]
 draft: false
 ---

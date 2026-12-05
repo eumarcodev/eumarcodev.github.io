@@ -2,6 +2,7 @@
 title: "Uma memória só para todos os agentes: ai-memory numa VPS com Tailscale"
 description: "O primeiro passo do meu workflow com agentes de IA: tirar a memória de longo prazo do PC e pôr numa VPS de R$ 30/mês, acessível só pela tailnet, para qualquer máquina e qualquer agente lerem e escreverem o mesmo contexto. E a faxina na bagunça que apareceu quando juntei tudo num lugar só."
 pubDate: 2026-12-05
+order: 7
 tags: ["ai", "workflow", "ai-memory", "claude-code", "copilot-cli", "tailscale", "vps", "self-hosting"]
 draft: false
 ---

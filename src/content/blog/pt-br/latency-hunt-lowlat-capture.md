@@ -2,6 +2,7 @@
 title: "62 → 46 → 25 ms: a caçada à latência numa placa de captura de R$ 85"
 description: "Prometi no primeiro post dizer qual é a placa de captura e como o caminho da entrada HDMI até o fóton na tela caiu de 62 para 25 ms. Aqui está: medição com o celular, firmware modificado e um visualizador próprio, em dois dias."
 pubDate: 2026-12-05
+order: 4
 tags: ["lowlat-capture", "latency", "capture-card", "firmware", "pushfps", "ps5", "amd"]
 draft: false
 ---

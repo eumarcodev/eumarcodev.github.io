@@ -15,7 +15,10 @@ export async function getPosts(locale: Locale): Promise<Post[]> {
     'blog',
     (p) => splitId(p.id).locale === locale && (import.meta.env.PROD ? !p.data.draft : true),
   );
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return posts.sort(
+    (a, b) =>
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || (b.data.order ?? 0) - (a.data.order ?? 0),
+  );
 }
 
 /** Every tag used in a locale, with how many posts carry it, most used first. */

@@ -2,6 +2,7 @@
 title: "62 → 46 → 25 ms: hunting latency in a R$ 85 capture card"
 description: "In the first post I promised to name the capture card and to tell how HDMI in to photons on screen went from 62 to 25 ms. Here it is: a phone as the stopwatch, a patched firmware and a viewer of my own, in two days."
 pubDate: 2026-12-05
+order: 4
 tags: ["lowlat-capture", "latency", "capture-card", "firmware", "pushfps", "ps5", "amd"]
 draft: false
 ---

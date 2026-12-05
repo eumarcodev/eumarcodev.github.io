@@ -2,6 +2,7 @@
 title: "O frame 71: como um bug na minha AMD virou meu primeiro PR open source"
 description: "O Remote Play do PS5 no Veyra morria sempre no frame 71 da minha RX 9070 XT. A caçada passou pelo FFmpeg, por um teste que não valia e terminou no meu primeiro PR mesclado."
 pubDate: 2026-12-05
+order: 2
 tags: ["veyra-nrvideo", "open-source", "ffmpeg", "d3d12va", "amd", "ps5"]
 draft: false
 ---

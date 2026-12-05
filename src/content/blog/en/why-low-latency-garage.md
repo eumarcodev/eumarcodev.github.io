@@ -2,6 +2,7 @@
 title: "Why there is a low latency garage"
 description: "Fifteen years of chasing milliseconds in serious systems, now pointed at a very homemade problem: gaming in the bedroom without settling for 30 fps."
 pubDate: 2026-12-05
+order: 1
 tags: ["garage", "latency", "streaming", "amd"]
 draft: false
 ---

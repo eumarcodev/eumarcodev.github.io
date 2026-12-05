@@ -2,6 +2,7 @@
 title: "My AI workflow, v1: a teammate, not vibecoding"
 description: "From ChatGPT in 2023 to TurboQuant in llama.cpp, from Claude Pro to Max: how I work with AI as a teammate today, with rules, subagents, long-term memory and me deciding what gets in. Plus the critique the teammate itself wrote of the process."
 pubDate: 2026-12-05
+order: 6
 tags: ["ai", "workflow", "claude-code", "ai-memory", "llama-cpp", "local-ai", "lowlat-capture", "pushfps"]
 draft: false
 ---

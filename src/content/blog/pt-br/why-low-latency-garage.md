@@ -2,6 +2,7 @@
 title: "Por que existe uma garagem de baixa latência"
 description: "Quinze anos caçando milissegundos em sistemas sérios, agora aplicados a um problema bem caseiro: jogar no quarto sem aceitar 30 fps."
 pubDate: 2026-12-05
+order: 1
 tags: ["garage", "latency", "streaming", "amd"]
 draft: false
 ---

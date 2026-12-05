@@ -2,6 +2,7 @@
 title: "Frame 71: how a bug on my AMD card became my first open source PR"
 description: "PS5 Remote Play in Veyra always died at frame 71 on my RX 9070 XT. The hunt went through FFmpeg and a test that did not count, and ended in my first merged PR."
 pubDate: 2026-12-05
+order: 2
 tags: ["veyra-nrvideo", "open-source", "ffmpeg", "d3d12va", "amd", "ps5"]
 draft: false
 ---

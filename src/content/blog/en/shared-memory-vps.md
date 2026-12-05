@@ -2,6 +2,7 @@
 title: "One memory for all agents: ai-memory on a VPS with Tailscale"
 description: "The first step of my AI agent workflow: moving long-term memory off my PC and onto an R$ 30/month VPS, reachable only through the tailnet, so any machine and any agent can read and write the same context. And the cleanup of the mess that showed up once I put everything in one place."
 pubDate: 2026-12-05
+order: 7
 tags: ["ai", "workflow", "ai-memory", "claude-code", "copilot-cli", "tailscale", "vps", "self-hosting"]
 draft: false
 ---

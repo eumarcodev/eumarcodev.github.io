@@ -2,6 +2,7 @@
 title: "Five PRs in PushFPS: from a late-night fork to v4.6.0"
 description: "In the 62 → 46 → 25 ms post I promised PushFPS its own post. A fork, one long night, measurements with lowlat-capture and five PRs merged into the original project: my second open source contribution."
 pubDate: 2026-12-05
+order: 5
 tags: ["pushfps", "lowlat-capture", "latency", "frame-generation", "fsr", "open-source", "amd", "ps5"]
 draft: false
 ---
