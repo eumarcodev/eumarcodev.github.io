@@ -42,11 +42,11 @@ Everything you read here was tested on this gear:
 - **Main phone:** Poco X8 Pro Max
 - **Test tablet:** Redmi Pad 2, budget on purpose
 - **Console:** launch-model PS5, the one with the disc drive
-- **Capture:** a cheap USB HDMI capture card (its model and its numbers are for the next post)
+- **Capture:** a cheap USB HDMI capture card (its model and its numbers are in [this post](/en/posts/latency-hunt-lowlat-capture/))
 
 ## What is coming
 
-The first technical story is my first open source PR, [frame 71 in Veyra](/en/posts/veyra-frame-71/). Then comes the low-latency hunt: how it was built, how it was tested and how it was proven. Spoiler: HDMI in to photons on screen went from 62 ms down to 25 ms.
+The first technical story is my first open source PR, [frame 71 in Veyra](/en/posts/veyra-frame-71/). Then comes [the low-latency hunt](/en/posts/latency-hunt-lowlat-capture/): how it was built, how it was tested and how it was proven. Spoiler: HDMI in to photons on screen went from 62 ms down to 25 ms.
 
 Along the way you will meet the projects that came out of that hunt:
 

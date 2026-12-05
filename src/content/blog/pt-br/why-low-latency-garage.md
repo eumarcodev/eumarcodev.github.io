@@ -42,11 +42,11 @@ Tudo o que aparecer aqui foi testado neste equipamento:
 - **Celular principal:** Poco X8 Pro Max
 - **Tablet de teste:** Redmi Pad 2, propositalmente de entrada
 - **Console:** PS5 fat, ainda com leitor de disco
-- **Captura:** uma placa de captura HDMI USB barata (o modelo e os números dela ficam para o próximo post)
+- **Captura:** uma placa de captura HDMI USB barata (o modelo e os números dela estão [neste post](/posts/latency-hunt-lowlat-capture/))
 
 ## O que vem por aí
 
-O primeiro relato técnico é a história do meu primeiro PR open source, [o frame 71 no Veyra](/posts/veyra-frame-71/). Depois vem a caçada à baixa latência: como foi construída, como foi testada e como foi comprovada. Spoiler: o caminho da entrada HDMI até o fóton na tela saiu de 62 ms para 25 ms.
+O primeiro relato técnico é a história do meu primeiro PR open source, [o frame 71 no Veyra](/posts/veyra-frame-71/). Depois vem [a caçada à baixa latência](/posts/latency-hunt-lowlat-capture/): como foi construída, como foi testada e como foi comprovada. Spoiler: o caminho da entrada HDMI até o fóton na tela saiu de 62 ms para 25 ms.
 
 No caminho vão aparecer os projetos que nasceram dessa caçada:
 
