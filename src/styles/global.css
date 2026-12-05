@@ -25,6 +25,9 @@
   --text: #ddd6ee; /* ~13:1 on --bg */
   --muted: #a69dbd; /* ~7:1 on --bg */
   --font: 'JetBrainsMono NFM', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Page column. Everything is in rem, so the column grows with the fluid
+     root font size below and the line length (~105 chars) stays the same. */
+  --page-width: 68rem;
 }
 
 *,
@@ -37,7 +40,10 @@ html {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-size: 16px;
+  /* Fluid type: 16px up to ~1366px wide, ~18px at 1080p, ~20px at 1440p
+     (and 4K at 150% scaling), capped at 22px. Based on the browser default,
+     so a user's own font-size preference still applies. */
+  font-size: clamp(1rem, 0.7rem + 0.35vw, 1.375rem);
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
 }
@@ -94,7 +100,7 @@ a:focus-visible {
   align-items: center;
   gap: 1rem;
   width: 100%;
-  max-width: 52rem;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 1rem;
 }
@@ -141,14 +147,14 @@ a.lang-opt:hover {
 main {
   flex: 1;
   width: 100%;
-  max-width: 52rem;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0.5rem 1rem 2rem;
 }
 
 .site-footer {
   width: 100%;
-  max-width: 52rem;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 1rem;
   color: var(--muted);
@@ -204,7 +210,7 @@ main {
 }
 
 .terminal-body {
-  padding: 1rem;
+  padding: clamp(1rem, 2vw, 2rem);
   font-size: 0.9rem;
 }
 
