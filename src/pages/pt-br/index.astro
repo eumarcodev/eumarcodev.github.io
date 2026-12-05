@@ -1,0 +1,12 @@
+---
+import HomeTerminal from '../../components/HomeTerminal.astro';
+import Base from '../../layouts/Base.astro';
+import { useTranslations } from '../../i18n/ui';
+
+const locale = 'pt-br';
+const t = useTranslations(locale);
+---
+
+<Base locale={locale} title={t('site.name')} description={t('site.description')} path="">
+  <HomeTerminal locale={locale} />
+</Base>

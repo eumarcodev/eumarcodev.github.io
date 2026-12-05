@@ -1,0 +1,30 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../layouts/Base.astro';
+import { useTranslations } from '../i18n/ui';
+
+// The 404 is served for any unknown URL, so it is English-first with one PT line.
+const t = useTranslations('en');
+const tPt = useTranslations('pt-br');
+---
+
+<Base locale="en" title={t('notFound.title')} description={t('notFound.description')} noindex>
+  <section class="terminal" aria-label="404">
+    <div class="terminal-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="terminal-title">{t('home.windowTitle')}</p>
+    </div>
+    <div class="terminal-body">
+      <p><span class="prompt">$</span> <span class="cmd">{t('notFound.cmd')}</span></p>
+      <p class="tag-warn">{t('notFound.error')}</p>
+      <h1>{t('notFound.title')}</h1>
+      <p class="about">{t('notFound.joke')}</p>
+      <p><a href={getRelativeLocaleUrl('en', '')}>{t('notFound.home')}</a></p>
+      <p class="dim" lang="pt-BR">
+        {tPt('notFound.description')}
+        <a href={getRelativeLocaleUrl('pt-br', '')}>{tPt('notFound.home')}</a>
+      </p>
+      <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+    </div>
+  </section>
+</Base>

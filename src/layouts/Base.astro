@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { htmlLang, locales, ogLocale, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path without locale prefix ("" = home). Omit on pages that have no localized twin (404). */
+  path?: string;
+  noindex?: boolean;
+}
+
+const { locale, title, description, path, noindex = false } = Astro.props;
+const t = useTranslations(locale);
+const site = Astro.site!;
+const hasAlternates = path !== undefined;
+const abs = (l: Locale) => new URL(getRelativeLocaleUrl(l, path ?? ''), site).href;
+const canonical = hasAlternates ? abs(locale) : undefined;
+const fullTitle = title === t('site.name') ? title : `${title} | ${t('site.name')}`;
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0812" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/JetBrainsMonoNerdFontMono-Regular.subset.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      hasAlternates && (
+        <>
+          {locales.map((l) => (
+            <link rel="alternate" hreflang={htmlLang[l]} href={abs(l)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={abs('en')} />
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t('site.name')} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {
+      hasAlternates &&
+        locales
+          .filter((l) => l !== locale)
+          .map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)
+    }
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href={getRelativeLocaleUrl(locale, '')}>{t('site.name')}</a>
+      {hasAlternates && <LanguageSwitcher locale={locale} path={path} />}
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      {t('footer.made')}
+      <a href="https://github.com/eumarcodev/eumarcodev.github.io">{t('footer.source')}</a>
+    </footer>
+  </body>
+</html>

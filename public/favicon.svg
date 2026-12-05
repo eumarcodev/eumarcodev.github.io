@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Low Latency Garage">
+  <rect width="64" height="64" rx="12" fill="#0a0812"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#a855f7" stroke-width="3"/>
+  <path d="M16 20 L30 32 L16 44" fill="none" stroke="#e879f9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 46 H49" fill="none" stroke="#c084fc" stroke-width="6" stroke-linecap="round"/>
+</svg>
