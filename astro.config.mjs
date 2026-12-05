@@ -5,6 +5,11 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://lowlatencygarage.dev',
   trailingSlash: 'always',
+  markdown: {
+    // Mermaid blocks stay as plain <pre><code class="language-mermaid">;
+    // src/components/Mermaid.astro turns them into SVG in the browser.
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
+  },
   i18n: {
     defaultLocale: 'pt-br',
     locales: ['pt-br', 'en'],

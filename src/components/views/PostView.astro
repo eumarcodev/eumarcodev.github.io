@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Terminal from '../Terminal.astro';
+import Mermaid from '../Mermaid.astro';
 import { longDate, useTranslations, type Locale } from '../../i18n/ui';
 import { postLocales, splitId, type Post } from '../../lib/posts';
 
@@ -55,6 +56,7 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
       <div class="prose">
         <Content />
       </div>
+      <Mermaid />
     </article>
     <p class="post-back"><a href={getRelativeLocaleUrl(locale, '')}>{t('post.back')}</a></p>
     <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
