@@ -105,7 +105,7 @@ A IA encurtou muito a parte braçal. Mas foi medindo que a gente achou o `-threa
 
 Abri o [PR #254](https://github.com/Likely7/Veyra-NRVideo/pull/254) às duas da manhã de 22 de novembro, no melhor estilo garagem. Ele foi mesclado em 24 de novembro.
 
-Foi o primeiro PR open source da minha vida, depois de 15 anos de profissão. E foi ali que eu realmente comecei a contribuir com open source. Tudo o que veio depois, PushFPS, Helios, Selene e lowlat-capture, nasceu da mesma vontade de ir até o fim.
+Foi o primeiro PR open source da minha vida, depois de 15 anos de profissão. E foi ali que eu realmente comecei a contribuir com open source. O que veio depois, o lowlat-capture e o PushFPS, nasceu da mesma vontade de ir até o fim. O Helios e o Selene, meus projetos de streaming, já existiam desde 15 de novembro; essa história está [neste post](/posts/helios-selene/).
 
 ## Se você tem AMD
 

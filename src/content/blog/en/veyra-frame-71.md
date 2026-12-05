@@ -105,7 +105,7 @@ AI cut the grunt work a lot. But measuring is what found `-threads 1`, and being
 
 I opened [PR #254](https://github.com/Likely7/Veyra-NRVideo/pull/254) at 2 a.m. on November 22, true garage style. It was merged on November 24.
 
-It was the first open source PR of my life, 15 years into my career. That is where I really started contributing to open source. Everything that came after, PushFPS, Helios, Selene and lowlat-capture, grew out of the same urge to see things through.
+It was the first open source PR of my life, 15 years into my career. That is where I really started contributing to open source. What came after, lowlat-capture and PushFPS, grew out of the same urge to see things through. Helios and Selene, my streaming projects, already existed since November 15; that story is [in this post](/en/posts/helios-selene/).
 
 ## If you run AMD
 
