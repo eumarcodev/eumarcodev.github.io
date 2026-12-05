@@ -46,7 +46,7 @@ Everything you read here was tested on this gear:
 
 ## What is coming
 
-The first series is the low-latency hunt: how it was built, how it was tested and how it was proven. Spoiler: HDMI in to photons on screen went from 62 ms down to 25 ms.
+The first technical story is my first open source PR, [frame 71 in Veyra](/en/posts/veyra-frame-71/). Then comes the low-latency hunt: how it was built, how it was tested and how it was proven. Spoiler: HDMI in to photons on screen went from 62 ms down to 25 ms.
 
 Along the way you will meet the projects that came out of that hunt:
 

@@ -46,7 +46,7 @@ Tudo o que aparecer aqui foi testado neste equipamento:
 
 ## O que vem por aí
 
-A primeira série é a caçada à baixa latência: como foi construída, como foi testada e como foi comprovada. Spoiler: o caminho da entrada HDMI até o fóton na tela saiu de 62 ms para 25 ms.
+O primeiro relato técnico é a história do meu primeiro PR open source, [o frame 71 no Veyra](/posts/veyra-frame-71/). Depois vem a caçada à baixa latência: como foi construída, como foi testada e como foi comprovada. Spoiler: o caminho da entrada HDMI até o fóton na tela saiu de 62 ms para 25 ms.
 
 No caminho vão aparecer os projetos que nasceram dessa caçada:
 

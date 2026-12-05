@@ -504,3 +504,31 @@ main {
     flex-basis: 100%;
   }
 }
+
+/* Tables in posts (scroll sideways on narrow screens) */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  overflow-wrap: normal;
+}
+
+.prose th {
+  background: var(--bg-bar);
+  color: var(--accent);
+}
+
+.prose code {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
