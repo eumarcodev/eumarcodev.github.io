@@ -1,0 +1,24 @@
+---
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** Command shown on the first prompt line. */
+  cmd: string;
+  label?: string;
+}
+
+const { locale, cmd, label } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="terminal" aria-label={label ?? t('home.windowTitle')}>
+  <div class="terminal-bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p class="terminal-title">{t('home.windowTitle')}</p>
+  </div>
+  <div class="terminal-body">
+    <p><span class="prompt">$</span> <span class="cmd">{cmd}</span></p>
+    <slot />
+  </div>
+</section>

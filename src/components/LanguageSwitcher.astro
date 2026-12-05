@@ -1,21 +1,24 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { locales, useTranslations, type Locale } from '../i18n/ui';
+import { htmlLang as langTags, locales, useTranslations, type Locale } from '../i18n/ui';
+
+const htmlLang = (l: Locale) => langTags[l];
 
 interface Props {
   locale: Locale;
   /** Path of the current page without locale prefix, e.g. "" for the home page. */
   path?: string;
+  /** Locales in which the current page exists; the others are not offered. */
+  available?: readonly Locale[];
 }
 
-const { locale, path = '' } = Astro.props;
+const { locale, path = '', available = locales } = Astro.props;
 const t = useTranslations(locale);
-const htmlLang = (l: Locale) => (l === 'pt-br' ? 'pt-BR' : l);
 ---
 
 <nav class="lang-switch" aria-label={t('nav.language')}>
   {
-    locales.map((l) => {
+    locales.filter((l) => available.includes(l)).map((l) => {
       const tl = useTranslations(l);
       return l === locale ? (
         <span class="lang-opt current" aria-current="page" lang={htmlLang(l)}>

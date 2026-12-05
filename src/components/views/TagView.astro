@@ -1,0 +1,35 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import Terminal from '../Terminal.astro';
+import { locales, useTranslations, type Locale } from '../../i18n/ui';
+import { getPosts, type Post } from '../../lib/posts';
+
+interface Props {
+  locale: Locale;
+  tag: string;
+  posts: Post[];
+}
+
+const { locale, tag, posts } = Astro.props;
+const t = useTranslations(locale);
+const alternates: Locale[] = [];
+for (const l of locales) if ((await getPosts(l)).some((p) => p.data.tags.includes(tag))) alternates.push(l);
+---
+
+<Base
+  locale={locale}
+  title={t('tag.title', { tag })}
+  description={t('tag.description', { tag })}
+  path={`tags/${tag}`}
+  alternates={alternates}
+>
+  <Terminal locale={locale} cmd={t('tag.cmd', { tag })}>
+    <h1>{t('tag.title', { tag })}</h1>
+    <p class="dim">{t('tag.count', { n: posts.length })}</p>
+    <PostList locale={locale} posts={posts} />
+    <p class="post-back"><a href={getRelativeLocaleUrl(locale, '')}>{t('post.back')}</a></p>
+    <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+  </Terminal>
+</Base>

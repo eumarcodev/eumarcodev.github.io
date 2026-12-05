@@ -6,8 +6,8 @@ export default defineConfig({
   site: 'https://lowlatencygarage.dev',
   trailingSlash: 'always',
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'pt-br'],
+    defaultLocale: 'pt-br',
+    locales: ['pt-br', 'en'],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -16,7 +16,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.endsWith('/404/'),
       i18n: {
-        defaultLocale: 'en',
+        defaultLocale: 'pt-br',
         locales: {
           en: 'en',
           'pt-br': 'pt-BR',

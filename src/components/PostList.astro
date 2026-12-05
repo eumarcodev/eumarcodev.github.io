@@ -1,0 +1,36 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { isoDate, type Locale } from '../i18n/ui';
+import { splitId, type Post } from '../lib/posts';
+
+interface Props {
+  locale: Locale;
+  posts: Post[];
+}
+
+const { locale, posts } = Astro.props;
+---
+
+<ul class="post-list">
+  {
+    posts.map((p) => (
+      <li>
+        <time datetime={p.data.pubDate.toISOString()}>{isoDate(p.data.pubDate)}</time>
+        <div>
+          <a class="post-link" href={getRelativeLocaleUrl(locale, `posts/${splitId(p.id).slug}`)}>
+            {p.data.title}
+          </a>
+          {p.data.draft && <span class="tag-warn"> [draft]</span>}
+          <p class="dim post-desc">{p.data.description}</p>
+          {p.data.tags.length > 0 && (
+            <p class="tags">
+              {p.data.tags.map((tag) => (
+                <a class="tag" href={getRelativeLocaleUrl(locale, `tags/${tag}`)}>#{tag}</a>
+              ))}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

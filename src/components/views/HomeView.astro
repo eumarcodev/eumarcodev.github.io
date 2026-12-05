@@ -1,0 +1,64 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../../layouts/Base.astro';
+import PostList from '../PostList.astro';
+import { useTranslations, type Locale } from '../../i18n/ui';
+import { countTags, getPosts } from '../../lib/posts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const posts = await getPosts(locale);
+const tags = countTags(posts);
+const boot = t('home.prompt.cmd');
+---
+
+<Base locale={locale} title={t('site.name')} description={t('site.description')} path="">
+  <section class="terminal" aria-label={t('home.windowTitle')}>
+    <div class="terminal-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="terminal-title">{t('home.windowTitle')}</p>
+    </div>
+    <div class="terminal-body">
+      <p>
+        <span class="prompt">$</span>
+        <span class="cmd typed" style={`--n:${boot.length};--d:0.1s`}>{boot}</span>
+      </p>
+      <p class="reveal" style="--d:0.6s">
+        <span class="tag-ok">[ ok ]</span> {t('home.log.coffee')}
+      </p>
+      <p class="reveal" style="--d:0.8s">
+        <span class="tag-ok">[ ok ]</span> {t('home.log.opinions')}
+      </p>
+      <p class="reveal" style="--d:1s">
+        <span class="tag-warn">[info]</span> {t('home.log.posts', { n: posts.length })}
+      </p>
+      <h1 class="reveal" style="--d:1.2s">{t('site.name')}</h1>
+      <p class="about reveal" style="--d:1.3s">{t('home.about')}</p>
+
+      <div class="reveal" style="--d:1.4s">
+        <p><span class="prompt">$</span> <span class="cmd">{t('home.ls.cmd')}</span></p>
+        {posts.length > 0 ? <PostList locale={locale} posts={posts} /> : <p class="dim">{t('home.ls.empty')}</p>}
+
+        {
+          tags.length > 0 && (
+            <>
+              <p><span class="prompt">$</span> <span class="cmd">{t('home.tags.cmd')}</span></p>
+              <p class="tags tag-cloud">
+                {tags.map(([tag, n]) => (
+                  <a class="tag" href={getRelativeLocaleUrl(locale, `tags/${tag}`)}>
+                    #{tag} <span class="dim">({n})</span>
+                  </a>
+                ))}
+              </p>
+            </>
+          )
+        }
+        <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </section>
+</Base>

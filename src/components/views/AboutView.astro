@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Terminal from '../Terminal.astro';
+import { useTranslations, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const page = await getEntry('pages', `${locale}/about`);
+if (!page) throw new Error(`Missing src/content/pages/${locale}/about.md`);
+const { Content } = await render(page);
+---
+
+<Base locale={locale} title={page.data.title} description={page.data.description} path="about">
+  <Terminal locale={locale} cmd={t('about.cmd')} label={page.data.title}>
+    <article class="post">
+      <h1>{page.data.title}</h1>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+  </Terminal>
+</Base>

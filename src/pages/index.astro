@@ -1,12 +1,5 @@
 ---
-import HomeTerminal from '../components/HomeTerminal.astro';
-import Base from '../layouts/Base.astro';
-import { useTranslations } from '../i18n/ui';
-
-const locale = 'en';
-const t = useTranslations(locale);
+import HomeView from '../components/views/HomeView.astro';
 ---
 
-<Base locale={locale} title={t('site.name')} description={t('site.description')} path="">
-  <HomeTerminal locale={locale} />
-</Base>
+<HomeView locale="pt-br" />

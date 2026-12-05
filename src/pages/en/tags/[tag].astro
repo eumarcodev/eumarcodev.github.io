@@ -1,0 +1,16 @@
+---
+import TagView from '../../../components/views/TagView.astro';
+import { countTags, getPosts, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+  return countTags(posts).map(([tag]) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props as { tag: string; posts: Post[] };
+---
+
+<TagView locale="en" tag={tag} posts={posts} />

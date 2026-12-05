@@ -1,0 +1,62 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Terminal from '../Terminal.astro';
+import { longDate, useTranslations, type Locale } from '../../i18n/ui';
+import { postLocales, splitId, type Post } from '../../lib/posts';
+
+interface Props {
+  locale: Locale;
+  post: Post;
+}
+
+const { locale, post } = Astro.props;
+const t = useTranslations(locale);
+const { slug } = splitId(post.id);
+const { Content } = await render(post);
+const alternates = await postLocales(slug);
+const { title, description, pubDate, updatedDate, tags } = post.data;
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  path={`posts/${slug}`}
+  alternates={alternates}
+  ogType="article"
+>
+  <Terminal locale={locale} cmd={t('post.cmd', { slug })} label={title}>
+    <article class="post">
+      <header class="post-header">
+        <h1>{title}</h1>
+        <p class="dim">
+          {t('post.published')} <time datetime={pubDate.toISOString()}>{longDate(pubDate, locale)}</time>
+          {
+            updatedDate && (
+              <>
+                {' · '}
+                {t('post.updated')} <time datetime={updatedDate.toISOString()}>{longDate(updatedDate, locale)}</time>
+              </>
+            )
+          }
+        </p>
+        {
+          tags.length > 0 && (
+            <p class="tags">
+              {tags.map((tag) => (
+                <a class="tag" href={getRelativeLocaleUrl(locale, `tags/${tag}`)}>#{tag}</a>
+              ))}
+            </p>
+          )
+        }
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    <p class="post-back"><a href={getRelativeLocaleUrl(locale, '')}>{t('post.back')}</a></p>
+    <p><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></p>
+  </Terminal>
+</Base>

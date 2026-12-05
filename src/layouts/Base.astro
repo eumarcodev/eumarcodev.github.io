@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
-import { htmlLang, locales, ogLocale, useTranslations, type Locale } from '../i18n/ui';
+import { defaultLocale, htmlLang, locales, ogLocale, useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -11,9 +11,21 @@ interface Props {
   /** Path without locale prefix ("" = home). Omit on pages that have no localized twin (404). */
   path?: string;
   noindex?: boolean;
+  /** Locales in which this page exists. Defaults to all of them. */
+  alternates?: readonly Locale[];
+  /** Open Graph type: "article" for posts. */
+  ogType?: 'website' | 'article';
 }
 
-const { locale, title, description, path, noindex = false } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  path,
+  noindex = false,
+  alternates = locales,
+  ogType = 'website',
+} = Astro.props;
 const t = useTranslations(locale);
 const site = Astro.site!;
 const hasAlternates = path !== undefined;
@@ -43,14 +55,16 @@ const fullTitle = title === t('site.name') ? title : `${title} | ${t('site.name'
     {
       hasAlternates && (
         <>
-          {locales.map((l) => (
+          {alternates.map((l) => (
             <link rel="alternate" hreflang={htmlLang[l]} href={abs(l)} />
           ))}
-          <link rel="alternate" hreflang="x-default" href={abs('en')} />
+          {alternates.includes(defaultLocale) && (
+            <link rel="alternate" hreflang="x-default" href={abs(defaultLocale)} />
+          )}
         </>
       )
     }
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={t('site.name')} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -58,7 +72,7 @@ const fullTitle = title === t('site.name') ? title : `${title} | ${t('site.name'
     <meta property="og:locale" content={ogLocale[locale]} />
     {
       hasAlternates &&
-        locales
+        alternates
           .filter((l) => l !== locale)
           .map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)
     }
@@ -69,13 +83,21 @@ const fullTitle = title === t('site.name') ? title : `${title} | ${t('site.name'
   <body>
     <header class="site-header">
       <a class="site-name" href={getRelativeLocaleUrl(locale, '')}>{t('site.name')}</a>
-      {hasAlternates && <LanguageSwitcher locale={locale} path={path} />}
+      <nav class="site-nav" aria-label={t('nav.main')}>
+        <a href={getRelativeLocaleUrl(locale, '')} aria-current={path === '' ? 'page' : undefined}
+          >{t('nav.posts')}</a
+        >
+        <a href={getRelativeLocaleUrl(locale, 'about')} aria-current={path === 'about' ? 'page' : undefined}
+          >{t('nav.about')}</a
+        >
+      </nav>
+      {hasAlternates && <LanguageSwitcher locale={locale} path={path} available={alternates} />}
     </header>
     <main>
       <slot />
     </main>
     <footer class="site-footer">
-      {t('footer.made')}
+      {t('footer.made')}{' '}
       <a href="https://github.com/eumarcodev/eumarcodev.github.io">{t('footer.source')}</a>
     </footer>
   </body>
