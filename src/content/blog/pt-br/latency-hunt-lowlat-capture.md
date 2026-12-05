@@ -72,7 +72,7 @@ A placa chegou em 27 de novembro. Os 46 ms e os 25 ms saíram no dia seguinte.
 
 Os 25 ms são do visualizador puro, **sem geração de quadros**. No dia a dia eu jogo com FSR e geração de quadros, pelo PushFPS. Com o PS5 rodando GTA VI (geração de quadros FSR 4 2X, upscaling FSR 4.1 até 4K), o log do PushFPS mostra **25,7 ms** da captura até o Present, com alvo de 120 e "Lowest latency" ligado. Esse número não inclui a placa; o teste do celular de ponta a ponta com geração de quadros ainda vai ser refeito. Somando a placa (~21 ms) e esse trecho, a conta dá algo perto de 47 ms da entrada HDMI até a tela.
 
-O PushFPS vai ganhar um post só dele. Para adiantar: fiz um fork, medi tudo com o lowlat-capture e mandei cinco PRs para o projeto original. Os cinco foram mesclados hoje, 5 de dezembro, e já estão na versão 4.6.0. É minha segunda contribuição para a comunidade open source, depois do [frame 71 no Veyra](/posts/veyra-frame-71/), e estou muito feliz com ela.
+O PushFPS ganhou [um post só dele](/posts/pushfps-five-prs/). Em resumo: fiz um fork, medi tudo com o lowlat-capture e mandei cinco PRs para o projeto original. Os cinco foram mesclados hoje, 5 de dezembro, e já estão na versão 4.6.0. É minha segunda contribuição para a comunidade open source, depois do [frame 71 no Veyra](/posts/veyra-frame-71/), e estou muito feliz com ela.
 
 ## Transparência total: a IA
 

@@ -72,7 +72,7 @@ The card arrived on November 27. The 46 ms and the 25 ms came the next day.
 
 Those 25 ms belong to the bare viewer, **with no frame generation**. Day to day I play with FSR and frame generation, through PushFPS. With the PS5 running GTA VI (FSR 4 2X frame generation, FSR 4.1 upscaling to 4K), PushFPS's log shows **25.7 ms** from capture to Present, with a 120 target and "Lowest latency" on. That number leaves the card out; the end-to-end phone test with frame generation is still to be redone. Adding the card (~21 ms) to that stretch puts it somewhere around 47 ms from HDMI in to screen.
 
-PushFPS will get its own post. A preview: I forked it, measured everything with lowlat-capture and sent five PRs to the original project. All five were merged today, December 5, and ship in version 4.6.0. It is my second open source contribution, after [frame 71 in Veyra](/en/posts/veyra-frame-71/), and I am really happy about it.
+PushFPS got [a post of its own](/en/posts/pushfps-five-prs/). In short: I forked it, measured everything with lowlat-capture and sent five PRs to the original project. All five were merged today, December 5, and ship in version 4.6.0. It is my second open source contribution, after [frame 71 in Veyra](/en/posts/veyra-frame-71/), and I am really happy about it.
 
 ## Full transparency: the AI
 
