@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import Logo from '../components/Logo.astro';
 import { defaultLocale, htmlLang, locales, ogLocale, useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -82,7 +83,7 @@ const fullTitle = title === t('site.name') ? title : `${title} | ${t('site.name'
   </head>
   <body>
     <header class="site-header">
-      <a class="site-name" href={getRelativeLocaleUrl(locale, '')}>{t('site.name')}</a>
+      <a class="site-name" href={getRelativeLocaleUrl(locale, '')} aria-label={t('site.name')}><Logo /></a>
       <nav class="site-nav" aria-label={t('nav.main')}>
         <a href={getRelativeLocaleUrl(locale, '')} aria-current={path === '' ? 'page' : undefined}
           >{t('nav.posts')}</a

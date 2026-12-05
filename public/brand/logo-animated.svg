@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 184" width="640" height="184" role="img" aria-labelledby="t">
+  <title id="t">LowLatencyGarage.dev</title>
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a855f7" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".08" stop-color="#fff"/>
+      <stop offset=".92" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edges"><rect x="56" y="100" width="528" height="56" fill="url(#fade)"/></mask>
+    <clipPath id="graph"><rect x="56" y="100" width="528" height="56"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .word { font-family: 'JetBrainsMono NFM', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+    .label { font-family: 'JetBrainsMono NFM', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #a69dbd; }
+    .scroll { animation: scroll 6s linear infinite; }
+    .dot { animation: pulse 2s ease-in-out infinite; }
+    @keyframes scroll { to { transform: translateX(-528px); } }
+    @keyframes pulse { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .scroll, .dot { animation: none; } }
+  </style>
+  <rect width="640" height="184" rx="14" fill="#0a0812"/>
+
+  <text class="word" x="56" y="78" font-size="44" textLength="528" lengthAdjust="spacingAndGlyphs"><tspan fill="#ddd6ee">LowLatencyGarage</tspan><tspan class="dot" fill="#e879f9" filter="url(#glow)">.</tspan><tspan fill="#a855f7">dev</tspan></text>
+
+  <!-- frametime graph: flat line = even frame pacing, the spikes are stutters -->
+  <line x1="56" x2="584" y1="142" y2="142" stroke="#2d2347" stroke-dasharray="3 4"/>
+  <g clip-path="url(#graph)" mask="url(#edges)">
+    <g transform="translate(56 0)"><g class="scroll">
+      <path d="M0,143.0 L6,145.0 L12,142.6 L18,141.0 L24,142.9 L30,142.9 L36,139.7 L42,139.7 L48,142.5 L54,142.1 L60,140.3 L66,142.4 L72,144.9 L78,143.0 L84,141.3 L90,143.2 L96,143.5 L102,140.3 L108,139.6 L114,142.2 L120,142.0 L126,139.9 L132,141.6 L138,144.5 L144,130.9 L150,119.6 L156,143.3 L162,137.0 L168,138.2 L174,139.8 L180,142.1 L186,142.0 L192,139.6 L198,140.8 L204,143.9 L210,143.1 L216,141.3 L222,143.3 L228,144.7 L234,141.8 L240,140.1 L246,142.2 L252,142.2 L258,139.5 L264,140.1 L270,143.3 L276,142.9 L282,141.1 L288,143.0 L294,145.0 L300,142.5 L306,140.6 L312,142.4 L318,142.6 L324,139.7 L330,139.6 L336,142.7 L342,142.6 L348,140.7 L354,142.5 L360,145.0 L366,143.1 L372,130.6 L378,133.1 L384,143.2 L390,140.1 L396,139.4 L402,142.2 L408,142.3 L414,140.3 L420,141.8 L426,144.7 L432,143.4 L438,141.3 L444,142.9 L450,143.8 L456,140.8 L462,139.5 L468,141.9 L474,142.2 L480,139.9 L486,141.0 L492,144.2 L498,143.5 L504,141.4 L510,143.0 L516,144.4 L522,141.6 L528,143.0 L534,145.0 L540,142.6 L546,141.0 L552,142.9 L558,142.9 L564,139.7 L570,139.7 L576,142.5 L582,142.1 L588,140.3 L594,142.4 L600,144.9 L606,143.0 L612,141.3 L618,143.2 L624,143.5 L630,140.3 L636,139.6 L642,142.2 L648,142.0 L654,139.9 L660,141.6 L666,144.5 L672,130.9 L678,119.6 L684,143.3 L690,137.0 L696,138.2 L702,139.8 L708,142.1 L714,142.0 L720,139.6 L726,140.8 L732,143.9 L738,143.1 L744,141.3 L750,143.3 L756,144.7 L762,141.8 L768,140.1 L774,142.2 L780,142.2 L786,139.5 L792,140.1 L798,143.3 L804,142.9 L810,141.1 L816,143.0 L822,145.0 L828,142.5 L834,140.6 L840,142.4 L846,142.6 L852,139.7 L858,139.6 L864,142.7 L870,142.6 L876,140.7 L882,142.5 L888,145.0 L894,143.1 L900,130.6 L906,133.1 L912,143.2 L918,140.1 L924,139.4 L930,142.2 L936,142.3 L942,140.3 L948,141.8 L954,144.7 L960,143.4 L966,141.3 L972,142.9 L978,143.8 L984,140.8 L990,139.5 L996,141.9 L1002,142.2 L1008,139.9 L1014,141.0 L1020,144.2 L1026,143.5 L1032,141.4 L1038,143.0 L1044,144.4 L1050,141.6 L1056,143.0 L1056,156 L0,156 Z" fill="url(#fill)"/>
+      <path d="M0,143.0 L6,145.0 L12,142.6 L18,141.0 L24,142.9 L30,142.9 L36,139.7 L42,139.7 L48,142.5 L54,142.1 L60,140.3 L66,142.4 L72,144.9 L78,143.0 L84,141.3 L90,143.2 L96,143.5 L102,140.3 L108,139.6 L114,142.2 L120,142.0 L126,139.9 L132,141.6 L138,144.5 L144,130.9 L150,119.6 L156,143.3 L162,137.0 L168,138.2 L174,139.8 L180,142.1 L186,142.0 L192,139.6 L198,140.8 L204,143.9 L210,143.1 L216,141.3 L222,143.3 L228,144.7 L234,141.8 L240,140.1 L246,142.2 L252,142.2 L258,139.5 L264,140.1 L270,143.3 L276,142.9 L282,141.1 L288,143.0 L294,145.0 L300,142.5 L306,140.6 L312,142.4 L318,142.6 L324,139.7 L330,139.6 L336,142.7 L342,142.6 L348,140.7 L354,142.5 L360,145.0 L366,143.1 L372,130.6 L378,133.1 L384,143.2 L390,140.1 L396,139.4 L402,142.2 L408,142.3 L414,140.3 L420,141.8 L426,144.7 L432,143.4 L438,141.3 L444,142.9 L450,143.8 L456,140.8 L462,139.5 L468,141.9 L474,142.2 L480,139.9 L486,141.0 L492,144.2 L498,143.5 L504,141.4 L510,143.0 L516,144.4 L522,141.6 L528,143.0 L534,145.0 L540,142.6 L546,141.0 L552,142.9 L558,142.9 L564,139.7 L570,139.7 L576,142.5 L582,142.1 L588,140.3 L594,142.4 L600,144.9 L606,143.0 L612,141.3 L618,143.2 L624,143.5 L630,140.3 L636,139.6 L642,142.2 L648,142.0 L654,139.9 L660,141.6 L666,144.5 L672,130.9 L678,119.6 L684,143.3 L690,137.0 L696,138.2 L702,139.8 L708,142.1 L714,142.0 L720,139.6 L726,140.8 L732,143.9 L738,143.1 L744,141.3 L750,143.3 L756,144.7 L762,141.8 L768,140.1 L774,142.2 L780,142.2 L786,139.5 L792,140.1 L798,143.3 L804,142.9 L810,141.1 L816,143.0 L822,145.0 L828,142.5 L834,140.6 L840,142.4 L846,142.6 L852,139.7 L858,139.6 L864,142.7 L870,142.6 L876,140.7 L882,142.5 L888,145.0 L894,143.1 L900,130.6 L906,133.1 L912,143.2 L918,140.1 L924,139.4 L930,142.2 L936,142.3 L942,140.3 L948,141.8 L954,144.7 L960,143.4 L966,141.3 L972,142.9 L978,143.8 L984,140.8 L990,139.5 L996,141.9 L1002,142.2 L1008,139.9 L1014,141.0 L1020,144.2 L1026,143.5 L1032,141.4 L1038,143.0 L1044,144.4 L1050,141.6 L1056,143.0" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linejoin="round"/>
+    </g></g>
+  </g>
+  <text class="label" x="56" y="172">frametime</text>
+  <text class="label" x="584" y="172" text-anchor="end">16.7 ms · 60 fps</text>
+</svg>

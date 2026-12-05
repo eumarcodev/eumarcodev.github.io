@@ -1,0 +1,198 @@
+---
+/**
+ * Header wordmark: "LowLatencyGarage.dev" over a scrolling frametime graph.
+ * Inline SVG (not <img>) so the text uses the page's JetBrains Mono.
+ * The standalone reference version lives in public/brand/logo-animated.svg.
+ *
+ * Without JS (or with reduced motion) the graph is a pre-drawn loop that
+ * scrolls with CSS. With JS it shows the visitor's own frametimes, measured
+ * with requestAnimationFrame, so the ms / fps labels match their display's
+ * refresh rate (60, 144, 240 Hz...).
+ */
+const W = 528; // wordmark and graph share this width
+const GY0 = 62; // graph top
+const GH = 46; // graph height
+const BASE = 96; // the target frametime (16.7 ms at 60 Hz)
+const STEP = 6;
+const N = W / STEP; // samples per period
+
+// Deterministic frametimes: small jitter around 16.7 ms plus two stutters.
+const sample = (i: number) => {
+  const t = i / N;
+  let y = BASE + 1.8 * Math.sin(i * 1.7) + 1.2 * Math.sin(i * 0.53 + 1);
+  for (const [c, h] of [
+    [0.28, 34],
+    [0.31, 10],
+    [0.71, 20],
+  ]) {
+    const d = Math.abs(t - c) * N;
+    if (d < 1) y -= h * (1 - d);
+  }
+  return y;
+};
+
+// Two periods side by side, so scrolling by one period loops seamlessly.
+const pts = Array.from({ length: 2 * N + 1 }, (_, i) => `${i * STEP},${sample(i % N).toFixed(1)}`);
+const line = 'M' + pts.join(' L');
+const area = `${line} L${2 * W},${GY0 + GH} L0,${GY0 + GH} Z`;
+---
+
+<svg
+  class="logo"
+  viewBox={`0 0 ${W} ${GY0 + GH + 24}`}
+  aria-hidden="true"
+  focusable="false"
+  data-w={W}
+  data-gy0={GY0}
+  data-gh={GH}
+  data-base={BASE}
+  data-step={STEP}
+>
+  <defs>
+    <linearGradient id="llg-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a855f7" stop-opacity=".35"></stop>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"></stop>
+    </linearGradient>
+    <linearGradient id="llg-fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop>
+      <stop offset=".08" stop-color="#fff"></stop>
+      <stop offset=".92" stop-color="#fff"></stop>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+    </linearGradient>
+    <mask id="llg-edges"><rect y={GY0} width={W} height={GH} fill="url(#llg-fade)"></rect></mask>
+    <clipPath id="llg-graph"><rect y={GY0} width={W} height={GH}></rect></clipPath>
+    <filter id="llg-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur>
+      <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+  </defs>
+
+  <text class="logo-word" x="0" y="46" font-size="44" textLength={W} lengthAdjust="spacingAndGlyphs"
+    ><tspan fill="#ddd6ee">LowLatencyGarage</tspan><tspan class="logo-dot" fill="#e879f9" filter="url(#llg-glow)"
+      >.</tspan
+    ><tspan fill="#a855f7">dev</tspan></text
+  >
+
+  <!-- frametime graph: flat line = even frame pacing, the spikes are stutters -->
+  <line x1="0" x2={W} y1={BASE} y2={BASE} stroke="#2d2347" stroke-dasharray="3 4"></line>
+  <g clip-path="url(#llg-graph)" mask="url(#llg-edges)">
+    <g class="logo-scroll" style={`--period: -${W}px`}>
+      <path class="logo-area" d={area} fill="url(#llg-fill)"></path>
+      <path class="logo-line" d={line} fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linejoin="round"></path>
+    </g>
+  </g>
+  <text class="logo-label" x="0" y={GY0 + GH + 20}>frametime</text>
+  <text class="logo-label" x={W} y={GY0 + GH + 20} text-anchor="end"
+    ><tspan class="logo-ms">16.7</tspan> ms · <tspan class="logo-fps">60</tspan> fps</text
+  >
+</svg>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('svg.logo');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (svg && !reduce.matches) {
+    const num = (k: string) => Number(svg.dataset[k]);
+    const W = num('w'), GY0 = num('gy0'), GH = num('gh'), BASE = num('base'), STEP = num('step');
+    const N = Math.floor(W / STEP) + 1; // points across the graph
+    const K = 3; // graph units per ms away from the target
+    const line = svg.querySelector('.logo-line')!;
+    const area = svg.querySelector('.logo-area')!;
+    const msEl = svg.querySelector('.logo-ms')!;
+    const fpsEl = svg.querySelector('.logo-fps')!;
+
+    const dts: number[] = []; // newest last
+    let last = 0;
+    let lastLabel = 0;
+
+    const median = (a: number[]) => {
+      const s = [...a].sort((x, y) => x - y);
+      return s[s.length >> 1];
+    };
+
+    const frame = (now: number) => {
+      const dt = now - last;
+      last = now;
+      // Ignore the gap after the tab was hidden or the page was busy loading.
+      if (dt > 0 && dt < 250) {
+        dts.push(dt);
+        if (dts.length > N) dts.shift();
+      }
+
+      if (dts.length > 10) {
+        const target = median(dts.slice(-60)); // the display's own frame interval
+        const y = (d: number) => Math.min(GY0 + GH - 1, Math.max(GY0 + 1, BASE - (d - target) * K));
+        const x0 = W - (dts.length - 1) * STEP; // newest point at the right edge
+        const pts = dts.map((d, i) => `${x0 + i * STEP},${y(d).toFixed(1)}`);
+        const d = 'M' + pts.join(' L');
+        line.setAttribute('d', d);
+        area.setAttribute('d', `${d} L${W},${GY0 + GH} L${x0},${GY0 + GH} Z`);
+        svg.classList.add('is-live');
+
+        if (now - lastLabel > 250) {
+          lastLabel = now;
+          const recent = dts.slice(-20);
+          const avg = recent.reduce((a, b) => a + b, 0) / recent.length;
+          msEl.textContent = avg.toFixed(1);
+          fpsEl.textContent = String(Math.round(1000 / avg));
+        }
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame((now) => {
+      last = now;
+      requestAnimationFrame(frame);
+    });
+  }
+</script>
+
+<style>
+  .logo {
+    display: block;
+    width: 20rem;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .logo-label {
+    font-family: var(--font);
+    font-size: 15px;
+    fill: var(--muted);
+  }
+
+  .logo-ms,
+  .logo-fps {
+    fill: var(--accent);
+  }
+
+  .logo.is-live .logo-scroll {
+    animation: none;
+  }
+
+  .logo-word {
+    font-family: var(--font);
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-scroll {
+      animation: logo-scroll 6s linear infinite;
+    }
+
+    .logo-dot {
+      animation: logo-pulse 2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes logo-scroll {
+    to {
+      transform: translateX(var(--period));
+    }
+  }
+
+  @keyframes logo-pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+</style>

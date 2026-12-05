@@ -115,6 +115,11 @@ a:focus-visible {
   color: var(--highlight);
 }
 
+.site-name:has(.logo) {
+  display: block;
+  line-height: 0;
+}
+
 .lang-switch {
   display: inline-flex;
   border: 1px solid var(--border);
