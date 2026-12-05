@@ -84,7 +84,7 @@ Os erros da IA estão listados no README, junto com o jeito como foram pegos. Tr
 - Testes sem supervisão rodaram com as configurações erradas, e a IA primeiro culpou o bloqueio de tela. A causa real era o bloqueio de primeiro plano do Windows, que jogava toda rodada depois da primeira numa janela sem borda a 60 Hz.
 - A primeira versão do buffer único, verde no simulador e instável na placa, que contei acima.
 
-Foi ali que começou a nascer o meu jeito de trabalhar com IA: medir antes de afirmar, mais de um instrumento, portas de verificação antes de gravar na flash, erros às claras. Quando estiver mais redondo, talvez vire um post.
+Foi ali que começou a nascer o meu jeito de trabalhar com IA: medir antes de afirmar, mais de um instrumento, portas de verificação antes de gravar na flash, erros às claras. Virou post: [meu workflow com IA, v1](/posts/ai-workflow-v1/).
 
 ## E agora?
 

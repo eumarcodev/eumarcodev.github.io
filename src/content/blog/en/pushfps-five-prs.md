@@ -77,4 +77,4 @@ I have an idea for the next step: put lowlat-view, the viewer that measured 25 m
 
 ## Transparency: the AI
 
-As with lowlat-capture, a good part of the code and the measurements was done with Claude Code, and every PR says so at the bottom ("Generated with Claude Code"). The decisions, what goes upstream and what stays in the fork, the PS5 tests and the 45 minutes of GTA VI were mine. The raw numbers, including what went wrong, are in [lowlat-capture](https://github.com/eumarcodev/lowlat-capture), under `docs/evidence/`.
+As with lowlat-capture, a good part of the code and the measurements was done with Claude Code, and every PR says so at the bottom ("Generated with Claude Code"). The decisions, what goes upstream and what stays in the fork, the PS5 tests and the 45 minutes of GTA VI were mine. The raw numbers, including what went wrong, are in [lowlat-capture](https://github.com/eumarcodev/lowlat-capture), under `docs/evidence/`. How that work with AI is run, with rules, subagents and memory, is in [my AI workflow, v1](/en/posts/ai-workflow-v1/).

@@ -77,4 +77,4 @@ Tenho uma ideia para o próximo passo: integrar o lowlat-view, o visualizador qu
 
 ## Transparência: a IA
 
-Assim como no lowlat-capture, boa parte do código e das medições foi feita com o Claude Code, e cada PR diz isso no rodapé ("Generated with Claude Code"). As decisões, o que subir e o que deixar no fork, os testes no PS5 e os 45 minutos de GTA VI ficaram comigo. Os números brutos, inclusive o que deu errado, estão no [lowlat-capture](https://github.com/eumarcodev/lowlat-capture), em `docs/evidence/`.
+Assim como no lowlat-capture, boa parte do código e das medições foi feita com o Claude Code, e cada PR diz isso no rodapé ("Generated with Claude Code"). As decisões, o que subir e o que deixar no fork, os testes no PS5 e os 45 minutos de GTA VI ficaram comigo. Os números brutos, inclusive o que deu errado, estão no [lowlat-capture](https://github.com/eumarcodev/lowlat-capture), em `docs/evidence/`. Como esse trabalho com a IA funciona, com regras, subagentes e memória, está no post [meu workflow com IA, v1](/posts/ai-workflow-v1/).

@@ -84,7 +84,7 @@ The AI's mistakes are listed in the README, together with how each was caught. T
 - Unattended tests ran with the wrong settings, and the AI first blamed the screen lock. The real cause was Windows' foreground lock, which dropped every run after the first into a borderless window at 60 Hz.
 - The first single-buffer build, green in the simulator and unstable on the card, told above.
 
-That is where my way of working with AI started to take shape: measure before claiming, more than one instrument, gates before writing to flash, mistakes in the open. When it is more polished, it may become a post.
+That is where my way of working with AI started to take shape: measure before claiming, more than one instrument, gates before writing to flash, mistakes in the open. It became a post: [my AI workflow, v1](/en/posts/ai-workflow-v1/).
 
 ## What now?
 
