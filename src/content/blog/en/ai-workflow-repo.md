@@ -127,9 +127,20 @@ Only Node gave any trouble. The blog repository doesn't pin a version, but CI us
 
 What is still open:
 
-- **The laptop** hasn't been set up yet.
-- **Codex** hasn't been tested with the same flow yet, and neither has a real Copilot CLI session on Linux.
+- **Codex** is further down the road, with no date yet. It isn't a priority right now: if it works well in Claude Code, Codex is a matter of tweaks.
+- **The laptop** will get set up, but not right now either.
+- **A real Copilot CLI session on Linux** hasn't been tested yet.
 - **The first automatic upload** of the backup, after the overnight timer, still needs to be checked.
-- **The items from the workflow v1 critique**: automatic gates for tests, coverage, lint and privacy; mutation testing; and a fixed rule for checking the subagents' reports.
+- **The items from the workflow v1 critique**: automatic gates for tests, coverage, lint and privacy; mutation testing; and a fixed rule for checking the subagents' reports. I want to work on them tomorrow, if there's time, or Monday night.
 
 Item 7 of that critique, "version the workflow", is done.
+
+## The next experiment
+
+I also want to try an uncensored local model on Zorin, for a possible post about a question that bugs me: we're using AI to write code, fine, but what about security?
+
+The idea is to have Claude Fable 5.2 build a standard, market-style stack, with a .NET API, Keycloak, PostgreSQL, HTTPS and a reverse proxy, with the instruction to make it as secure as it possibly can. Then the local model gets the address, a few pentest tools and free rein to attack. In the end, I want an idea of whether AI-written code can hold up against an uncensored model running at home.
+
+If it does get in, the post won't show how. It will show how to protect applications better.
+
+That's it for today. Time to play some GTA VI with [PushFPS](/en/posts/pushfps-five-prs/) and test the [capture card](/en/posts/latency-hunt-lowlat-capture/) firmware a bit more.

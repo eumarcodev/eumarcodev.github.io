@@ -127,9 +127,20 @@ Só o Node deu trabalho. O repositório do blog não fixa versão, mas o CI usa 
 
 O que ainda está aberto:
 
-- **O notebook** ainda não foi configurado.
-- **O Codex** ainda não foi testado com o mesmo fluxo, e uma sessão real do Copilot CLI no Linux também não.
+- **O Codex** fica para mais à frente, ainda sem previsão. Não é prioridade agora: funcionando bem no Claude Code, no Codex é questão de ajuste.
+- **O notebook** vai ser configurado, mas também não agora.
+- **Uma sessão real do Copilot CLI no Linux** ainda não foi testada.
 - **O primeiro envio automático** do backup, depois do timer da madrugada, ainda precisa ser conferido.
-- **Os itens da crítica do workflow v1**: portões automáticos de teste, cobertura, lint e privacidade; teste de mutação; e uma regra fixa para conferir o relatório dos subagentes.
+- **Os itens da crítica do workflow v1**: portões automáticos de teste, cobertura, lint e privacidade; teste de mutação; e uma regra fixa para conferir o relatório dos subagentes. Quero trabalhar neles amanhã, se der tempo, ou na segunda à noite.
 
 O item 7 daquela crítica, "versionar o workflow", está feito.
+
+## O próximo experimento
+
+Também quero testar um modelo local sem censura no Zorin, para um possível post sobre uma pergunta que me incomoda: estamos usando IA para programar, tudo bem, mas e a segurança?
+
+A ideia é o Claude Fable 5.2 montar uma estrutura padrão de mercado, com API em .NET, Keycloak, PostgreSQL, HTTPS e proxy reverso, com a instrução de garantir o máximo de segurança que conseguir. Depois, o modelo local recebe o endereço, algumas ferramentas de pentest e liberdade para atacar. No fim, quero ter uma ideia se código escrito por IA segura o ataque de um modelo sem censura rodando em casa.
+
+Se ele conseguir entrar, o post não vai mostrar como. Vai mostrar como proteger melhor as aplicações.
+
+Por hoje é isso. Está na hora de jogar um GTA VI com o [PushFPS](/posts/pushfps-five-prs/) e testar mais um pouco o firmware da [placa de captura](/posts/latency-hunt-lowlat-capture/).
