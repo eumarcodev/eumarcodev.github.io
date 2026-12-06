@@ -110,7 +110,7 @@ I did the part only a human can do: created the project and the OAuth client in 
 - **`drive.file` isolates per client.** Files uploaded with the shared client became invisible to my own client, on the same account. When switching clients, you re-upload everything and delete the old folder on the web.
 - **"Configure this as a Shared Drive?"** Answering `y` with `drive.file` gives a 403 insufficient-scope error. It's `n`.
 - **Swapped fields in the interactive `rclone config`.** The scope ended up in the service account file field. Opus fixed it with `rclone config update`.
-- **Crypt password 2 differed between the machines**, and the symptom is `bad PKCS#7 padding` when listing. Only the restore test caught it: the password typed on Zorin didn't match, and the one pasted from the password manager did. The agent compared the passwords as "same or different", without printing either. **⟨inference⟩** Without that test, I would only have found out on the day I needed the backup.
+- **Crypt password 2 differed between the machines**, and the symptom is `bad PKCS#7 padding` when listing. Only the restore test caught it: the password typed on Zorin didn't match, and the one pasted from the password manager did. The agent compared the passwords as "same or different", without printing either. Without that test, I would only have found out on the day I needed the backup.
 - **The Google Cloud console in Portuguese doesn't use the labels from rclone's documentation.** What worked was the agent giving me direct links to each screen.
 
 ## This post was the test
@@ -121,9 +121,9 @@ Only Node gave any trouble. The blog repository doesn't pin a version, but CI us
 
 ## Was it worth it?
 
-**⟨inference⟩** Yes. Setting up a new machine became a 17-minute bootstrap, and the rest of the time went on things only a human can do: sudo, logins and passwords. The memory now has an encrypted copy outside the VPS, and that copy was tested in a real restore, not just uploaded.
+Yes. Setting up a new machine became a 17-minute bootstrap, and the rest of the time went on things only a human can do: sudo, logins and passwords. The memory now has an encrypted copy outside the VPS, and that copy was tested in a real restore, not just uploaded.
 
-**⟨inference⟩** And the division-of-labor pattern repeated across the three steps: I decide and handle anything involving credentials; Opus decides along with me, reviews and runs what is subtle; Sonnet writes code from a closed specification. The traps that bit were almost all at the boundary between systems: Windows and Linux, shared client and own client, one machine's password and the other's.
+And the division-of-labor pattern repeated across the three steps: I decide and handle anything involving credentials; Opus decides along with me, reviews and runs what is subtle; Sonnet writes code from a closed specification. The traps that bit were almost all at the boundary between systems: Windows and Linux, shared client and own client, one machine's password and the other's.
 
 What is still open:
 

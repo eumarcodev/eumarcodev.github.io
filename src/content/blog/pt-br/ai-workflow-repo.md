@@ -110,7 +110,7 @@ Eu fiz a parte que só humano faz: criei o projeto e o cliente OAuth no Google C
 - **O `drive.file` isola por client.** Os arquivos enviados com o client compartilhado ficaram invisíveis para o client próprio, na mesma conta. Ao trocar de client, é reenviar tudo e apagar a pasta antiga pela web.
 - **"Configure this as a Shared Drive?"** Responder `y` com `drive.file` dá erro 403 de escopo insuficiente. É `n`.
 - **Campos trocados no `rclone config` interativo.** O escopo foi parar no campo do arquivo de service account. O Opus corrigiu com `rclone config update`.
-- **A senha 2 do crypt estava diferente entre as máquinas**, e o sintoma é `bad PKCS#7 padding` ao listar. Só o teste de restauração pegou isso: a senha digitada no Zorin não batia, e a colada do gerenciador bateu. O agente comparou as senhas como "igual ou diferente", sem imprimir nenhuma das duas. **⟨dedução⟩** Sem esse teste, eu só descobriria no dia em que precisasse do backup.
+- **A senha 2 do crypt estava diferente entre as máquinas**, e o sintoma é `bad PKCS#7 padding` ao listar. Só o teste de restauração pegou isso: a senha digitada no Zorin não batia, e a colada do gerenciador bateu. O agente comparou as senhas como "igual ou diferente", sem imprimir nenhuma das duas. Sem esse teste, eu só descobriria no dia em que precisasse do backup.
 - **O console do Google Cloud em português não usa os rótulos da documentação do rclone.** O que funcionou foi o agente me passar os links diretos de cada tela.
 
 ## Este post foi o teste
@@ -121,9 +121,9 @@ Só o Node deu trabalho. O repositório do blog não fixa versão, mas o CI usa 
 
 ## Valeu a pena?
 
-**⟨dedução⟩** Sim. Configurar uma máquina nova passou a ser um bootstrap de 17 minutos, e o resto do tempo foi gasto em coisa que só humano faz: sudo, login e senha. A memória agora tem uma cópia cifrada fora da VPS, e essa cópia foi testada numa restauração de verdade, não só enviada.
+Sim. Configurar uma máquina nova passou a ser um bootstrap de 17 minutos, e o resto do tempo foi gasto em coisa que só humano faz: sudo, login e senha. A memória agora tem uma cópia cifrada fora da VPS, e essa cópia foi testada numa restauração de verdade, não só enviada.
 
-**⟨dedução⟩** E o padrão da divisão de trabalho se repetiu nas três etapas: eu decido e faço o que envolve credencial; o Opus decide junto, revisa e roda o que é sutil; o Sonnet escreve código com especificação fechada. As armadilhas que pegaram foram quase todas de fronteira entre sistemas: Windows e Linux, client compartilhado e client próprio, a senha de uma máquina e a da outra.
+E o padrão da divisão de trabalho se repetiu nas três etapas: eu decido e faço o que envolve credencial; o Opus decide junto, revisa e roda o que é sutil; o Sonnet escreve código com especificação fechada. As armadilhas que pegaram foram quase todas de fronteira entre sistemas: Windows e Linux, client compartilhado e client próprio, a senha de uma máquina e a da outra.
 
 O que ainda está aberto:
 
